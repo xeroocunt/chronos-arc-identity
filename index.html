@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chronos | Arc Identity</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Hero Section -->
+        <header class="hero">
+            <h1 class="fade-in mono">Chronos</h1>
+            <p class="fade-in" style="animation-delay: 0.2s;">
+                Arc Network Block Explorer & Identity Visualizer.
+            </p>
+            
+            <div class="search-box fade-in" style="animation-delay: 0.4s;">
+                <input type="text" id="addressInput" class="mono" placeholder="0x..." value="0xd46AB647E73b5B0FC0b3504A955DE8089d13De30">
+                <button id="searchBtn" class="mono">QUERY_NETWORK</button>
+            </div>
+        </header>
+
+        <!-- Loading State -->
+        <div id="loader" class="loader">
+            <div class="loader-spinner"></div>
+            <p class="mono">Fetching block data...</p>
+        </div>
+
+        <!-- Analytics Dashboard -->
+        <div id="analyticsDashboard" style="display: none;" class="fade-in">
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <span class="label mono">Total Txs</span>
+                    <span id="statTxs" class="value mono">0</span>
+                </div>
+                <div class="analytics-card" style="position: relative; overflow: hidden;">
+                    <canvas id="volumeChart" style="position: absolute; bottom: 0; left: 0; width: 100%; height: 50%; opacity: 0.2;"></canvas>
+                    <span class="label mono" style="position: relative; z-index: 1;">Volume (USDC)</span>
+                    <span id="statVolume" class="value mono" style="position: relative; z-index: 1;">0.00</span>
+                </div>
+                <div class="analytics-card">
+                    <span class="label mono">Network Age</span>
+                    <span id="statAge" class="value mono">0 Blocks</span>
+                </div>
+                <div class="analytics-card">
+                    <span class="label mono">Tier</span>
+                    <span id="statRank" class="value mono">L0</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Brief -->
+        <div id="profileBrief" style="display: none; text-align: center; margin-bottom: 2rem;" class="fade-in">
+            <div id="rankWatermark" class="rank-watermark mono"></div>
+            <h2 id="displayAddress" class="mono" style="font-size: 2.5rem; color: var(--accent-primary); letter-spacing: -1px;"></h2>
+            <p id="balanceInfo" class="mono" style="color: var(--text-secondary);"></p>
+        </div>
+
+        <!-- Timeline Section -->
+        <section id="timelineSection" class="timeline-section">
+            <div class="timeline-line">
+                <div class="timeline-progress" id="timelineProgress"></div>
+            </div>
+            <div id="timelineContainer">
+                <!-- Milestones will be injected here -->
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: 4rem 0; color: var(--text-secondary); font-size: 0.9rem;">
+            <p>Chronos &bull; Built for the Arc Network community</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
